@@ -4,6 +4,13 @@ All notable changes to the "homebrewery4vsc" extension will be documented in thi
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.4.2]
+
+### Fixed
+
+* Homebrewery version upgraded to 3.21.0.
+* Updated production dependencies.
+
 ## [1.4.1]
 
 ### Fixed

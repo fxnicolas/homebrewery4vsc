@@ -2,14 +2,14 @@
   "name": "homebrewery4vsc",
   "displayName": "Homebrewery for VS Code",
   "description": "Edit your favorite RPG content in your favorite editor",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "publisher": "iffrit",
   "author": {
     "name": "FX Nicolas",
     "url": "https://github.com/fxnicolas"
   },
   "config": {
-    "homebrewery_version" : "3.21.0"
+    "homebrewery_version": "3.21.0"
   },
   "license": "MIT",
   "icon": "media/favicons/favicon_circled.png",
@@ -538,8 +538,8 @@
     "@types/lodash": "^4.17.24",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.19.17",
-    "@types/vscode": "^1.109.0",
-    "@vscode/test-cli": "^0.0.11",
+    "@types/vscode": "1.109.0",
+    "@vscode/test-cli": "0.0.16",
     "@vscode/test-electron": "^2.5.2",
     "adm-zip": "^0.6.0",
     "eslint": "^9.39.2",
@@ -567,7 +567,10 @@
     "marked-smartypants-lite": "^1.0.3",
     "marked-subsuper-text": "^1.0.4",
     "marked-variables": "^1.0.5",
-    "node-html-parser": "^7.0.2"
+    "node-html-parser": "^9.0.22"
+  },
+  "overrides": {
+    "expr-eval": "npm:expr-eval-fork@^3.0.3"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
