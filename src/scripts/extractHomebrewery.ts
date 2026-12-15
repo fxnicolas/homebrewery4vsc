@@ -5,8 +5,15 @@ import url from 'postcss-url';
 import AdmZip from "adm-zip";
 import { fileURLToPath } from 'url';
 
+const HOMEBREWERY_VERSION = process.argv
+    .find((arg) => arg.startsWith('--homebrewery_version='))
+    ?.split('=')[1];
+// const HOMEBREWERY_VERSION = "3.21.0";
+const HOMEBREWERY_TAG = `v${HOMEBREWERY_VERSION}`;
+
 const HOMEBREWERY_REPO_ZIP_URL =
-    "https://github.com/naturalcrit/homebrewery/archive/refs/heads/master.zip";
+    `https://github.com/naturalcrit/homebrewery/archive/refs/tags/${HOMEBREWERY_TAG}.zip`;
+
 
 type CopyEntry =
     | string
@@ -18,6 +25,7 @@ const HOMEBREWERY_FILES_AND_FOLDER = [
     "/build/assets/",
     "/build/fonts/",
     "/shared/markdown.js",
+    //FIXME: Bundle.css no longer exists in late homebrewery version. Apparently used for editor. Needs removing.
     { from: "/build/homebrew/bundle.css", to: "/build/themes/homebrewery/bundle.css" },
 ];
 
@@ -36,7 +44,7 @@ const GRAPHICAL_ASSETS = [
 ];
 
 const TMP_DIR = path.resolve(".tmp");
-const ZIP_PATH = path.join(TMP_DIR, "master.zip");
+const ZIP_PATH = path.join(TMP_DIR, `${HOMEBREWERY_TAG}.zip`);
 const EXTRACT_DIR = path.join(TMP_DIR, "homebrewery");
 const WORK_DIR = path.join(TMP_DIR, "work");
 const OUTPUT_DIR = path.join(TMP_DIR, "output");

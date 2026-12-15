@@ -8,6 +8,9 @@
     "name": "FX Nicolas",
     "url": "https://github.com/fxnicolas"
   },
+  "config": {
+    "homebrewery_version" : "3.21.0"
+  },
   "license": "MIT",
   "icon": "media/favicons/favicon_circled.png",
   "repository": {
@@ -517,8 +520,8 @@
     ]
   },
   "scripts": {
-    "download-homebrew": "tsx src/scripts/extractHomebrewery.ts --download && cd ./.tmp/homebrewery/homebrewery-master && npm install && npm run build",
-    "pack-homebrew-assets": "tsx src/scripts/extractHomebrewery.ts --pack",
+    "download-homebrew": "tsx src/scripts/extractHomebrewery.ts --download --homebrewery_version=$npm_package_config_homebrewery_version && cd ./.tmp/homebrewery/homebrewery-$npm_package_config_homebrewery_version && npm install && npm run build",
+    "pack-homebrew-assets": "tsx src/scripts/extractHomebrewery.ts --pack --homebrewery_version=$npm_package_config_homebrewery_version",
     "vscode:prepublish": "npm run package",
     "compile": "webpack",
     "watch": "webpack --watch",
